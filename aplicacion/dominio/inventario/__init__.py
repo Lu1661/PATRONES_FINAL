@@ -1,0 +1,2 @@
+# Alertas de inventario.
+

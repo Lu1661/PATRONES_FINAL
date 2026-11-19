@@ -1,0 +1,2 @@
+# Reglas centrales del negocio.
+

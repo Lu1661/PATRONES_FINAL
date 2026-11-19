@@ -1,0 +1,2 @@
+# Recorrido protegido del catálogo.
+

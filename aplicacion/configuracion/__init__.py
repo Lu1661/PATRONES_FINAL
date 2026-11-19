@@ -1,0 +1,2 @@
+# Configuración general del proyecto.
+
