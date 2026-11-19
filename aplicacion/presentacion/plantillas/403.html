@@ -1,0 +1,4 @@
+{% extends 'base.html' %}
+{% block titulo %}Acceso restringido{% endblock %}
+{% block contenido %}<section class="tarjeta mensaje-centro"><h1>Acceso restringido</h1><p>Su rol no tiene permiso para ingresar a este módulo.</p><a class="boton-primario" href="{{ url_for('inicio.panel') }}">Volver al resumen</a></section>{% endblock %}
+

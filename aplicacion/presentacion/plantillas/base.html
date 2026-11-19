@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block titulo %}TechSolutions{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body>
+    <aside class="barra-lateral">
+        <div class="marca">
+            <span class="marca-simbolo">TS</span>
+            <div><strong>TechSolutions</strong><small>Gestión empresarial</small></div>
+        </div>
+        <nav>
+            <a class="{{ 'activo' if request.endpoint == 'inicio.panel' else '' }}" href="{{ url_for('inicio.panel') }}">⌂ <span>Resumen</span></a>
+            {% if usuario.rol == 'Administrador' %}
+            <a class="{{ 'activo' if request.blueprint == 'configuracion' else '' }}" href="{{ url_for('configuracion.panel') }}">⚙ <span>Configuración</span></a>
+            {% endif %}
+            <a class="{{ 'activo' if request.blueprint == 'catalogo' else '' }}" href="{{ url_for('catalogo.listar') }}">▦ <span>Catálogo</span></a>
+            {% if usuario.rol in ['Administrador', 'Gerente', 'Compras'] %}
+            <a class="{{ 'activo' if request.blueprint == 'inventario' else '' }}" href="{{ url_for('inventario.panel') }}">▣ <span>Inventario</span></a>
+            {% endif %}
+            <a class="{{ 'activo' if request.blueprint == 'pedidos' else '' }}" href="{{ url_for('pedidos.panel') }}">▤ <span>Pedidos</span></a>
+            {% if usuario.rol in ['Gerente', 'Contador'] %}
+            <a class="{{ 'activo' if request.blueprint == 'reportes' else '' }}" href="{{ url_for('reportes.panel') }}">▥ <span>Reportes</span></a>
+            {% endif %}
+            {% if usuario.rol in ['Gerente', 'Compras'] %}
+            <a class="{{ 'activo' if request.blueprint == 'notificaciones' else '' }}" href="{{ url_for('notificaciones.panel') }}">◉ <span>Alertas</span></a>
+            {% endif %}
+        </nav>
+    </aside>
+
+    <div class="estructura">
+        <header class="cabecera">
+            <div><small>PLATAFORMA EMPRESARIAL</small><strong>{% block encabezado %}TechSolutions{% endblock %}</strong></div>
+            <div class="usuario-cabecera">
+                <span><b>{{ usuario.nombre_usuario }}</b> · {{ usuario.rol }}</span>
+                <form method="post" action="{{ url_for('autenticacion.cerrar_sesion') }}">
+                    <button class="boton-secundario" type="submit">Cerrar sesión</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="contenido">
+            {% with mensajes = get_flashed_messages(with_categories=true) %}
+                {% for categoria, mensaje in mensajes %}
+                <div class="alerta {{ categoria }}">{{ mensaje }}</div>
+                {% endfor %}
+            {% endwith %}
+            {% block contenido %}{% endblock %}
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='js/principal.js') }}"></script>
+</body>
+</html>
+

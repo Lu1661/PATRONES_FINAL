@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}Catálogo | TechSolutions{% endblock %}
+{% block encabezado %}Catálogo de productos{% endblock %}
+{% block contenido %}
+<section class="portada-modulo"><div><small>PRODUCTOS</small><h1>Catálogo empresarial</h1><p>Recorre los productos mediante búsqueda y paginación.</p></div></section>
+{% if usuario.rol in ['Administrador', 'Compras'] %}
+<details class="tarjeta bloque-desplegable"><summary>Registrar nuevo producto</summary>
+    <form method="post" action="{{ url_for('catalogo.crear') }}" class="formulario">
+        <div class="campos-tres"><label>Código<input name="codigo" required></label><label>Nombre<input name="nombre" required></label><label>Categoría<input name="categoria" required></label></div>
+        <label>Descripción<input name="descripcion" required></label>
+        <div class="campos-tres"><label>Precio base<input type="number" step="0.01" name="precio_base" required></label><label>Stock inicial<input type="number" name="stock" required></label><label>Stock mínimo<input type="number" name="stock_minimo" required></label></div>
+        <button class="boton-primario" type="submit">Guardar producto</button>
+    </form>
+</details>
+{% endif %}
+<section class="tarjeta">
+    <div class="titulo-tarjeta titulo-con-filtro"><div><small>LISTADO</small><h2>Productos disponibles</h2></div><form method="get"><input name="buscar" value="{{ buscar }}" placeholder="Buscar por código, nombre o categoría"><button class="boton-secundario">Buscar</button></form></div>
+    <div class="catalogo-tarjetas">
+        {% for producto in catalogo.elementos %}
+        <article><span>{{ producto.categoria }}</span><h3>{{ producto.nombre }}</h3><small>{{ producto.codigo }}</small><p>{{ producto.descripcion }}</p><div><b>S/ {{ '%.2f'|format(producto.precio_base|float) }}</b><em>Stock: {{ producto.stock }}</em></div></article>
+        {% else %}<p class="vacio">No se encontraron productos.</p>{% endfor %}
+    </div>
+    <div class="paginacion"><a class="{{ 'deshabilitado' if catalogo.pagina <= 1 }}" href="?buscar={{ buscar }}&pagina={{ catalogo.pagina - 1 }}">Anterior</a><span>Página {{ catalogo.pagina }} de {{ catalogo.paginas }}</span><a class="{{ 'deshabilitado' if catalogo.pagina >= catalogo.paginas }}" href="?buscar={{ buscar }}&pagina={{ catalogo.pagina + 1 }}">Siguiente</a></div>
+</section>
+{% endblock %}
+

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block titulo %}{{ pedido.numero_pedido }} | TechSolutions{% endblock %}
+{% block encabezado %}Detalle del pedido{% endblock %}
+{% block contenido %}
+<section class="portada-modulo"><div><small>PEDIDO {{ pedido.numero_pedido }}</small><h1>{{ pedido.cliente }}</h1><p>Estado actual: {{ pedido.estado }} · Total S/ {{ '%.2f'|format(pedido.total|float) }}</p></div><a class="boton-secundario" href="{{ url_for('pedidos.panel') }}">Volver</a></section>
+<div class="rejilla-dos">
+    <section class="tarjeta">
+        <div class="titulo-tarjeta"><small>COMMAND</small><h2>Acciones disponibles</h2></div>
+        <div class="acciones-pedido">
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="procesar"><button class="boton-primario" {{ 'disabled' if pedido.estado != 'Creado' }}>Procesar y pagar</button></form>
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="descuento"><input type="number" name="porcentaje" min="0" max="100" step="0.01" placeholder="Descuento %"><button class="boton-secundario" {{ 'disabled' if pedido.estado != 'Creado' }}>Aplicar descuento</button></form>
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="cancelar"><button class="boton-peligro" {{ 'disabled' if pedido.estado == 'Cancelado' }}>Cancelar pedido</button></form>
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="deshacer"><button class="boton-secundario">Deshacer último cambio</button></form>
+        </div>
+    </section>
+    <section class="tarjeta">
+        <div class="titulo-tarjeta"><small>DATOS</small><h2>Resumen de operación</h2></div>
+        <dl class="resumen-pedido"><div><dt>Pasarela</dt><dd>{{ pedido.pasarela_codigo }}</dd></div><div><dt>Cantidad</dt><dd>{{ pedido.cantidad }}</dd></div><div><dt>Precio unitario</dt><dd>S/ {{ '%.2f'|format(pedido.precio_unitario|float) }}</dd></div><div><dt>Descuento</dt><dd>{{ pedido.descuento_porcentaje }}%</dd></div></dl>
+    </section>
+</div>
+<section class="tarjeta">
+    <div class="titulo-tarjeta"><small>HISTORIAL DE COMANDOS</small><h2>Acciones ejecutadas</h2></div>
+    <div class="linea-tiempo">{% for item in historial %}<article><span>{{ item.accion }}</span><div><b>{{ item.descripcion }}</b><small>{{ item.nombre_usuario }} · {{ item.fecha_ejecucion }}</small></div></article>{% endfor %}</div>
+</section>
+{% endblock %}
+

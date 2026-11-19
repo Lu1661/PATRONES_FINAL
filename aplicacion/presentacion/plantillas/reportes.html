@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block titulo %}Reportes | TechSolutions{% endblock %}
+{% block encabezado %}Reportes financieros{% endblock %}
+{% block contenido %}
+<section class="portada-modulo"><div><small>INFORMACIÓN PROTEGIDA</small><h1>Reporte financiero completo</h1><p>Acceso permitido únicamente para Gerente y Contador.</p></div></section>
+<section class="tarjeta">
+    <div class="titulo-tarjeta titulo-con-filtro"><div><small>FILTROS</small><h2>Periodo del reporte</h2></div><form method="get"><label>Desde<input type="date" name="desde" value="{{ desde }}"></label><label>Hasta<input type="date" name="hasta" value="{{ hasta }}"></label><button class="boton-secundario">Consultar</button></form></div>
+    {% if reporte %}
+    <div class="indicadores internos"><article><span>Pedidos</span><strong>{{ reporte.resumen.cantidad_pedidos }}</strong></article><article><span>Ventas</span><strong>S/ {{ '%.2f'|format(reporte.resumen.ventas|float) }}</strong></article><article><span>Descuentos</span><strong>S/ {{ '%.2f'|format(reporte.resumen.descuentos|float) }}</strong></article><article><span>Cancelados</span><strong>{{ reporte.resumen.cancelados or 0 }}</strong></article></div>
+    <div class="tabla-contenedor"><table><thead><tr><th>Pedido</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Pasarela</th><th>Estado</th><th>Total</th></tr></thead><tbody>{% for fila in reporte.detalle %}<tr><td>{{ fila.numero_pedido }}</td><td>{{ fila.fecha_creacion }}</td><td>{{ fila.cliente }}</td><td>{{ fila.producto }}</td><td>{{ fila.cantidad }}</td><td>{{ fila.pasarela_codigo }}</td><td>{{ fila.estado }}</td><td>S/ {{ '%.2f'|format(fila.total|float) }}</td></tr>{% else %}<tr><td colspan="8">No existen registros en el periodo.</td></tr>{% endfor %}</tbody></table></div>
+    {% endif %}
+</section>
+{% endblock %}
+

@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block titulo %}Configuración | TechSolutions{% endblock %}
+{% block encabezado %}Configuración{% endblock %}
+{% block contenido %}
+<section class="portada-modulo"><div><small>ADMINISTRACIÓN</small><h1>Configuración del sistema</h1><p>Administra las pasarelas y la política de precios activa.</p></div></section>
+<div class="rejilla-dos">
+    <section class="tarjeta">
+        <div class="titulo-tarjeta"><small>PAGOS</small><h2>Pasarelas disponibles</h2></div>
+        <div class="lista-pasarelas">
+            {% for pasarela in datos.pasarelas %}
+            <form method="post" class="fila-configuracion">
+                <input type="hidden" name="accion" value="pasarela">
+                <input type="hidden" name="codigo" value="{{ pasarela.codigo }}">
+                <div><strong>{{ pasarela.nombre }}</strong><small>{{ 'Habilitada' if pasarela.habilitada else 'Deshabilitada' }}</small></div>
+                <select name="habilitada"><option value="1" {{ 'selected' if pasarela.habilitada }}>Habilitada</option><option value="0" {{ 'selected' if not pasarela.habilitada }}>Deshabilitada</option></select>
+                <button class="boton-secundario" type="submit">Guardar</button>
+            </form>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="tarjeta">
+        <div class="titulo-tarjeta"><small>PRECIOS</small><h2>Estrategia activa</h2></div>
+        <form method="post" class="formulario">
+            <input type="hidden" name="accion" value="precio">
+            <label>Estrategia<select name="estrategia"><option value="estandar" {{ 'selected' if datos.precios.estrategia == 'estandar' }}>Precio estándar</option><option value="descuento" {{ 'selected' if datos.precios.estrategia == 'descuento' }}>Descuento porcentual</option><option value="dinamico" {{ 'selected' if datos.precios.estrategia == 'dinamico' }}>Precio dinámico</option></select></label>
+            <div class="campos-dos">
+                <label>Descuento (%)<input type="number" step="0.01" name="porcentaje" value="{{ datos.precios.porcentaje_descuento }}"></label>
+                <label>Factor dinámico<input type="number" step="0.001" name="factor" value="{{ datos.precios.factor_dinamico }}"></label>
+            </div>
+            <button class="boton-primario" type="submit">Actualizar estrategia</button>
+        </form>
+    </section>
+</div>
+{% endblock %}
+

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block titulo %}Resumen | TechSolutions{% endblock %}
+{% block encabezado %}Resumen general{% endblock %}
+{% block contenido %}
+<section class="portada-modulo">
+    <div><small>CONTROL OPERATIVO</small><h1>Gestión empresarial en una sola vista</h1><p>Consulta el avance de productos, pedidos, inventario y ventas.</p></div>
+</section>
+<section class="indicadores">
+    <article><span>Productos activos</span><strong>{{ indicadores.productos }}</strong><small>Elementos en catálogo</small></article>
+    <article><span>Stock bajo</span><strong>{{ indicadores.stock_bajo }}</strong><small>Productos por reponer</small></article>
+    <article><span>Pedidos</span><strong>{{ indicadores.pedidos }}</strong><small>Operaciones registradas</small></article>
+    <article><span>Ventas procesadas</span><strong>S/ {{ '%.2f'|format(indicadores.ventas|float) }}</strong><small>Ingreso acumulado</small></article>
+</section>
+<section class="rejilla-dos">
+    <article class="tarjeta">
+        <div class="titulo-tarjeta"><small>FLUJO RECOMENDADO</small><h2>Operación principal</h2></div>
+        <ol class="pasos">
+            <li><b>Configura</b><span>Pasarelas y política de precio.</span></li>
+            <li><b>Registra</b><span>Productos, stock y mínimo permitido.</span></li>
+            <li><b>Procesa</b><span>Pedidos, pagos y alertas automáticas.</span></li>
+        </ol>
+    </article>
+    <article class="tarjeta">
+        <div class="titulo-tarjeta"><small>PATRONES APLICADOS</small><h2>Responsabilidades claras</h2></div>
+        <div class="etiquetas"><span>Adapter</span><span>Proxy</span><span>Observer</span><span>Command</span><span>Memento</span><span>Strategy</span><span>Iterator</span></div>
+    </article>
+</section>
+{% endblock %}
+
