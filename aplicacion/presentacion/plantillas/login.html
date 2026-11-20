@@ -14,6 +14,7 @@
             <p>Plataforma de gestión para ventas, inventario, pagos y reportes financieros.</p>
         </div>
         <form class="login-formulario" method="post">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <small>ACCESO SEGURO</small>
             <h2>Iniciar sesión</h2>
             {% with mensajes = get_flashed_messages(with_categories=true) %}
@@ -21,11 +22,17 @@
                 <div class="alerta {{ categoria }}">{{ mensaje }}</div>
                 {% endfor %}
             {% endwith %}
+            {% if bloqueo_segundos %}
+            <div class="alerta error" data-bloqueo-segundos="{{ bloqueo_segundos }}">
+                Intente nuevamente en <strong data-contador-bloqueo></strong>.
+            </div>
+            {% endif %}
             <label>Usuario<input name="usuario" autocomplete="username" required></label>
             <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
-            <button class="boton-primario ancho" type="submit">Ingresar al sistema</button>
+            <button class="boton-primario ancho" type="submit" {% if bloqueo_segundos %}disabled{% endif %}>Ingresar al sistema</button>
         </form>
     </section>
+    <script src="{{ url_for('static', filename='js/principal.js') }}"></script>
 </body>
 </html>
 

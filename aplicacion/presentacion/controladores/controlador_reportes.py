@@ -8,7 +8,7 @@ from aplicacion.presentacion.controladores.seguridad_web import roles_requeridos
 reportes_bp = Blueprint("reportes", __name__, url_prefix="/reportes")
 
 
-@reportes_bp.get("/")
+@reportes_bp.get("")
 @roles_requeridos("Gerente", "Contador")
 def panel():
     desde = request.args.get("desde", f"{date.today().year}-01-01")

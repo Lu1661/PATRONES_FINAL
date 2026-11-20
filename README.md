@@ -46,6 +46,19 @@ python ejecutar.py
 
 Abrir `http://127.0.0.1:5001`.
 
+## Rutas principales
+
+- `/login`
+- `/resumen`
+- `/configuracion`
+- `/catalogo`
+- `/inventario`
+- `/pedidos`
+- `/reportes`
+- `/alertas`
+
+El acceso aplica sesiones seguras, protección CSRF y bloqueo temporal de diez minutos después de tres intentos fallidos consecutivos.
+
 ## Usuarios iniciales
 
 | Usuario | Contraseña | Rol |

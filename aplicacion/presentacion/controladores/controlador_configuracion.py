@@ -6,7 +6,7 @@ from aplicacion.presentacion.controladores.seguridad_web import roles_requeridos
 configuracion_bp = Blueprint("configuracion", __name__, url_prefix="/configuracion")
 
 
-@configuracion_bp.route("/", methods=["GET", "POST"])
+@configuracion_bp.route("", methods=["GET", "POST"])
 @roles_requeridos("Administrador")
 def panel():
     servicio = current_app.extensions["servicios"]["configuracion"]

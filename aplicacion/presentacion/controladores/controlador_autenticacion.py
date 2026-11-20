@@ -6,15 +6,28 @@ autenticacion_bp = Blueprint("autenticacion", __name__)
 
 @autenticacion_bp.route("/login", methods=["GET", "POST"])
 def login():
+    bloqueo_segundos = 0
     if request.method == "POST":
         servicio = current_app.extensions["servicios"]["autenticacion"]
-        usuario = servicio.autenticar(request.form.get("usuario", ""), request.form.get("password", ""))
-        if usuario:
+        resultado = servicio.intentar_autenticacion(
+            request.form.get("usuario", ""),
+            request.form.get("password", ""),
+            request.remote_addr or "desconocido",
+            current_app.config["MAX_INTENTOS_LOGIN"],
+            current_app.config["BLOQUEO_LOGIN_SEGUNDOS"],
+        )
+        if resultado["usuario"]:
             session.clear()
-            session["usuario"] = usuario
+            session.permanent = True
+            session["usuario"] = resultado["usuario"]
             return redirect(url_for("inicio.panel"))
-        flash("Usuario o contraseña incorrectos.", "error")
-    return render_template("login.html")
+        bloqueo_segundos = resultado["bloqueo_segundos"]
+        if bloqueo_segundos:
+            flash("Acceso bloqueado temporalmente.", "error")
+        else:
+            restantes = resultado["intentos_restantes"]
+            flash(f"No se pudo iniciar sesión. Quedan {restantes} intentos.", "error")
+    return render_template("login.html", bloqueo_segundos=bloqueo_segundos), (429 if bloqueo_segundos else 200)
 
 
 @autenticacion_bp.post("/cerrar-sesion")

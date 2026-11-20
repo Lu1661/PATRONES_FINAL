@@ -7,10 +7,10 @@
     <section class="tarjeta">
         <div class="titulo-tarjeta"><small>COMMAND</small><h2>Acciones disponibles</h2></div>
         <div class="acciones-pedido">
-            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="procesar"><button class="boton-primario" {{ 'disabled' if pedido.estado != 'Creado' }}>Procesar y pagar</button></form>
-            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="descuento"><input type="number" name="porcentaje" min="0" max="100" step="0.01" placeholder="Descuento %"><button class="boton-secundario" {{ 'disabled' if pedido.estado != 'Creado' }}>Aplicar descuento</button></form>
-            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="cancelar"><button class="boton-peligro" {{ 'disabled' if pedido.estado == 'Cancelado' }}>Cancelar pedido</button></form>
-            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="accion" value="deshacer"><button class="boton-secundario">Deshacer último cambio</button></form>
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="accion" value="procesar"><button class="boton-primario" {{ 'disabled' if pedido.estado != 'Creado' }}>Procesar y pagar</button></form>
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="accion" value="descuento"><input type="number" name="porcentaje" min="0" max="100" step="0.01" placeholder="Descuento %"><button class="boton-secundario" {{ 'disabled' if pedido.estado != 'Creado' }}>Aplicar descuento</button></form>
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="accion" value="cancelar"><button class="boton-peligro" {{ 'disabled' if pedido.estado == 'Cancelado' }}>Cancelar pedido</button></form>
+            <form method="post" action="{{ url_for('pedidos.accion', id_pedido=pedido.id_pedido) }}"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="accion" value="deshacer"><button class="boton-secundario">Deshacer último cambio</button></form>
         </div>
     </section>
     <section class="tarjeta">

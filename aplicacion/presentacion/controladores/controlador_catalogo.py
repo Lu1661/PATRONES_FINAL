@@ -6,7 +6,7 @@ from aplicacion.presentacion.controladores.seguridad_web import login_requerido,
 catalogo_bp = Blueprint("catalogo", __name__, url_prefix="/catalogo")
 
 
-@catalogo_bp.get("/")
+@catalogo_bp.get("")
 @login_requerido
 def listar():
     texto = request.args.get("buscar", "")

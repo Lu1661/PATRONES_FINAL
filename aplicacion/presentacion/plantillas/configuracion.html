@@ -9,6 +9,7 @@
         <div class="lista-pasarelas">
             {% for pasarela in datos.pasarelas %}
             <form method="post" class="fila-configuracion">
+                <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
                 <input type="hidden" name="accion" value="pasarela">
                 <input type="hidden" name="codigo" value="{{ pasarela.codigo }}">
                 <div><strong>{{ pasarela.nombre }}</strong><small>{{ 'Habilitada' if pasarela.habilitada else 'Deshabilitada' }}</small></div>
@@ -21,6 +22,7 @@
     <section class="tarjeta">
         <div class="titulo-tarjeta"><small>PRECIOS</small><h2>Estrategia activa</h2></div>
         <form method="post" class="formulario">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <input type="hidden" name="accion" value="precio">
             <label>Estrategia<select name="estrategia"><option value="estandar" {{ 'selected' if datos.precios.estrategia == 'estandar' }}>Precio estándar</option><option value="descuento" {{ 'selected' if datos.precios.estrategia == 'descuento' }}>Descuento porcentual</option><option value="dinamico" {{ 'selected' if datos.precios.estrategia == 'dinamico' }}>Precio dinámico</option></select></label>
             <div class="campos-dos">

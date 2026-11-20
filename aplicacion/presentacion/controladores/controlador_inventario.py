@@ -6,7 +6,7 @@ from aplicacion.presentacion.controladores.seguridad_web import roles_requeridos
 inventario_bp = Blueprint("inventario", __name__, url_prefix="/inventario")
 
 
-@inventario_bp.route("/", methods=["GET", "POST"])
+@inventario_bp.route("", methods=["GET", "POST"])
 @roles_requeridos("Administrador", "Gerente", "Compras")
 def panel():
     servicio = current_app.extensions["servicios"]["productos"]

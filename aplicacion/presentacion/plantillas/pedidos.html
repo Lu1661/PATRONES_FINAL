@@ -7,6 +7,7 @@
     <section class="tarjeta">
         <div class="titulo-tarjeta"><small>NUEVA OPERACIÓN</small><h2>Crear pedido</h2></div>
         <form method="post" class="formulario">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <label>Cliente<input name="cliente" required></label>
             <label>Producto<select name="id_producto" required><option value="">Seleccionar</option>{% for producto in productos %}<option value="{{ producto.id_producto }}">{{ producto.codigo }} - {{ producto.nombre }} ({{ producto.stock }} disponibles)</option>{% endfor %}</select></label>
             <div class="campos-dos"><label>Cantidad<input type="number" name="cantidad" min="1" required></label><label>Pasarela<select name="pasarela_codigo" required><option value="">Seleccionar</option>{% for pasarela in pasarelas if pasarela.habilitada %}<option value="{{ pasarela.codigo }}">{{ pasarela.nombre }}</option>{% endfor %}</select></label></div>

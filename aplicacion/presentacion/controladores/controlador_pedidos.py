@@ -12,7 +12,7 @@ from aplicacion.presentacion.controladores.seguridad_web import login_requerido,
 pedidos_bp = Blueprint("pedidos", __name__, url_prefix="/pedidos")
 
 
-@pedidos_bp.route("/", methods=["GET", "POST"])
+@pedidos_bp.route("", methods=["GET", "POST"])
 @login_requerido
 def panel():
     servicios = current_app.extensions["servicios"]

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ titulo }} | TechSolutions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+</head>
+<body class="pagina-login">
+    <main class="login-contenedor">
+        <section class="login-tarjeta">
+            <div class="login-formulario">
+                <small>SEGURIDAD</small>
+                <h1>{{ titulo }}</h1>
+                <p>Regrese al inicio e intente nuevamente.</p>
+                <a class="boton-primario ancho" href="{{ url_for('inicio.raiz') }}">Volver al inicio</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

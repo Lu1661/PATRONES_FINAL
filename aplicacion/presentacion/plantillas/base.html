@@ -37,6 +37,7 @@
             <div class="usuario-cabecera">
                 <span><b>{{ usuario.nombre_usuario }}</b> · {{ usuario.rol }}</span>
                 <form method="post" action="{{ url_for('autenticacion.cerrar_sesion') }}">
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
                     <button class="boton-secundario" type="submit">Cerrar sesión</button>
                 </form>
             </div>
