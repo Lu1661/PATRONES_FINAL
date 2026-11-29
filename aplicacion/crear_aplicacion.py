@@ -7,6 +7,7 @@ from werkzeug.middleware.proxy_fix import ProxyFix
 
 from aplicacion.configuracion.configuracion_entorno import ConfiguracionEntorno
 from aplicacion.dependencias import construir_servicios
+from aplicacion.presentacion.controladores.paginacion_web import url_pagina
 from aplicacion.presentacion.controladores.controlador_autenticacion import autenticacion_bp
 from aplicacion.presentacion.controladores.controlador_catalogo import catalogo_bp
 from aplicacion.presentacion.controladores.controlador_configuracion import configuracion_bp
@@ -50,7 +51,7 @@ def crear_aplicacion(configuracion_pruebas=None):
 
     @aplicacion.context_processor
     def contexto_seguridad():
-        return {"csrf_token": token_csrf}
+        return {"csrf_token": token_csrf, "url_pagina": url_pagina}
 
     @aplicacion.before_request
     def validar_csrf():

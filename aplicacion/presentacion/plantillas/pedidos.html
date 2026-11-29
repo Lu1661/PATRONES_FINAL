@@ -8,15 +8,16 @@
         <div class="titulo-tarjeta"><small>NUEVA OPERACIÓN</small><h2>Crear pedido</h2></div>
         <form method="post" class="formulario">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-            <label>Cliente<input name="cliente" required></label>
-            <label>Producto<select name="id_producto" required><option value="">Seleccionar</option>{% for producto in productos %}<option value="{{ producto.id_producto }}">{{ producto.codigo }} - {{ producto.nombre }} ({{ producto.stock }} disponibles)</option>{% endfor %}</select></label>
-            <div class="campos-dos"><label>Cantidad<input type="number" name="cantidad" min="1" required></label><label>Pasarela<select name="pasarela_codigo" required><option value="">Seleccionar</option>{% for pasarela in pasarelas if pasarela.habilitada %}<option value="{{ pasarela.codigo }}">{{ pasarela.nombre }}</option>{% endfor %}</select></label></div>
+            <label>Cliente<input name="cliente" maxlength="120" required></label>
+            <div class="selector-producto" data-selector-producto><label id="etiqueta-producto" for="producto-pedido">Producto</label><select id="producto-pedido" name="id_producto" required><option value="">Seleccionar producto</option>{% for producto in productos %}<option value="{{ producto.id_producto }}">{{ producto.codigo }} - {{ producto.nombre }} ({{ producto.stock }} disponibles)</option>{% endfor %}</select></div>
+            <div class="campos-dos"><label>Cantidad<input type="number" name="cantidad" min="1" required></label><div class="selector-producto" data-selector-lista data-nombre-lista="pasarela"><label id="etiqueta-pasarela" for="pasarela-pedido">Pasarela</label><select id="pasarela-pedido" name="pasarela_codigo" required><option value="">Seleccionar</option>{% for pasarela in pasarelas if pasarela.habilitada %}<option value="{{ pasarela.codigo }}">{{ pasarela.nombre }}</option>{% endfor %}</select></div></div>
             <button class="boton-primario" type="submit">Crear pedido</button>
         </form>
     </section>
     <section class="tarjeta">
         <div class="titulo-tarjeta"><small>HISTORIAL GENERAL</small><h2>Pedidos registrados</h2></div>
         <div class="tabla-contenedor"><table><thead><tr><th>Número</th><th>Cliente</th><th>Producto</th><th>Total</th><th>Estado</th></tr></thead><tbody>{% for pedido in pedidos %}<tr><td><a href="{{ url_for('pedidos.detalle', id_pedido=pedido.id_pedido) }}"><b>{{ pedido.numero_pedido }}</b></a></td><td>{{ pedido.cliente }}</td><td>{{ pedido.producto }}</td><td>S/ {{ '%.2f'|format(pedido.total|float) }}</td><td><span class="estado {{ pedido.estado|lower }}">{{ pedido.estado }}</span></td></tr>{% else %}<tr><td colspan="5">No existen pedidos.</td></tr>{% endfor %}</tbody></table></div>
+        {% include '_paginacion.html' %}
     </section>
 </div>
 {% endblock %}

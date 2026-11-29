@@ -2,6 +2,22 @@ from aplicacion.persistencia.conexion.conexion_mysql import ConexionMySQL
 
 
 class RepositorioConfiguracion:
+    def crear_pasarela(self, codigo, nombre, habilitada):
+        conexion = ConexionMySQL.obtener()
+        cursor = conexion.cursor()
+        try:
+            cursor.execute("SELECT codigo FROM pasarelas_pago WHERE codigo=%s OR nombre=%s LIMIT 1", (codigo, nombre))
+            if cursor.fetchone():
+                raise ValueError("Ya existe una pasarela con ese código o nombre.")
+            cursor.execute("INSERT INTO pasarelas_pago (codigo, nombre, habilitada) VALUES (%s,%s,%s)", (codigo, nombre, habilitada))
+            conexion.commit()
+        except Exception:
+            conexion.rollback()
+            raise
+        finally:
+            cursor.close()
+            conexion.close()
+
     def listar_pasarelas(self, solo_habilitadas=False):
         conexion = ConexionMySQL.obtener()
         cursor = conexion.cursor(dictionary=True)

@@ -1,0 +1,16 @@
+{% macro icono(nombre, clase='') -%}
+<svg class="icono {{ clase }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if nombre == 'resumen' %}<path d="M3 10 12 3l9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/><path d="M9 21v-8h6v8"/>
+{% elif nombre == 'configuracion' %}<path d="m9 3-1 3-3 1-2 5 2 5 3 1 1 3h6l1-3 3-1 2-5-2-5-3-1-1-3Z"/><circle cx="12" cy="12" r="3"/>
+{% elif nombre == 'catalogo' %}<path d="m12 3 9 5-9 5-9-5Z M3 8v9l9 5 9-5V8 M12 13v9 M7.5 5.5l9 5"/>
+{% elif nombre == 'inventario' %}<path d="M3 4h18v5H3z M5 9v12h14V9 M9 13h6"/>
+{% elif nombre == 'pedidos' %}<path d="M7 4H5v17h14V4h-2 M9 3h6v4H9z M8 12h8 M8 16h5"/>
+{% elif nombre == 'reportes' %}<path d="M4 3v18h17 M8 16v-5 M13 16V7 M18 16v-8"/>
+{% elif nombre == 'alertas' %}<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9 M10 21h4"/>
+{% elif nombre == 'menu' %}<path d="M4 6h16 M4 12h16 M4 18h16"/>
+{% elif nombre == 'salir' %}<path d="M10 4H4v16h6 M14 8l4 4-4 4 M8 12h12"/>
+{% elif nombre == 'flecha' %}<path d="M5 12h14 M13 6l6 6-6 6"/>
+{% elif nombre == 'escudo' %}<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6Z M8 12l3 3 5-6"/>
+{% elif nombre == 'ventas' %}<path d="M12 3v18 M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H7"/>
+{% endif %}</svg>
+{%- endmacro %}

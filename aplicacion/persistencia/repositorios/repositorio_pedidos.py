@@ -1,4 +1,5 @@
 import json
+from uuid import uuid4
 
 from aplicacion.persistencia.conexion.conexion_mysql import ConexionMySQL
 
@@ -15,7 +16,7 @@ class RepositorioPedidos:
                 FROM pedidos pe
                 JOIN productos pr USING (id_producto)
                 JOIN usuarios u ON u.id_usuario=pe.creado_por
-                ORDER BY pe.fecha_creacion DESC
+                ORDER BY pe.fecha_creacion DESC, pe.id_pedido DESC
                 """
             )
             return cursor.fetchall()
@@ -50,12 +51,16 @@ class RepositorioPedidos:
                 VALUES (%s, %s, %s, %s, %s, %s, 0, %s, 'Creado', %s, %s)
                 """,
                 (
-                    datos["numero_pedido"], datos["cliente"], datos["id_producto"],
+                    f"TMP-{uuid4().hex[:16]}", datos["cliente"], datos["id_producto"],
                     datos["cantidad"], datos["precio_unitario"], datos["subtotal"],
                     datos["subtotal"], datos["pasarela_codigo"], id_usuario,
                 ),
             )
             id_pedido = cursor.lastrowid
+            cursor.execute(
+                "UPDATE pedidos SET numero_pedido=%s WHERE id_pedido=%s",
+                (f"PED-{id_pedido:06d}", id_pedido),
+            )
             self.registrar_historial(id_pedido, "CREAR", "Pedido creado", id_usuario, conexion)
             conexion.commit()
             return id_pedido
@@ -71,7 +76,7 @@ class RepositorioPedidos:
         cursor = conexion.cursor()
         try:
             cursor.execute("SELECT COALESCE(MAX(id_pedido), 0) + 1 FROM pedidos")
-            siguiente = cursor.fetchone()[0]
+            siguiente = int(cursor.fetchone()[0])
             return f"PED-{siguiente:06d}"
         finally:
             cursor.close()

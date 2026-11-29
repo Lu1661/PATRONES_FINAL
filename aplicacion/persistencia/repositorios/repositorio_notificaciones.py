@@ -27,11 +27,10 @@ class RepositorioNotificaciones:
                 SELECT n.*, p.codigo, p.nombre AS producto
                 FROM notificaciones n
                 JOIN productos p USING (id_producto)
-                WHERE n.rol_destino=%s
-                ORDER BY n.fecha_creacion DESC
-                LIMIT 50
+                WHERE (%s='Administrador' OR n.rol_destino=%s)
+                ORDER BY n.fecha_creacion DESC, n.id_notificacion DESC
                 """,
-                (rol,),
+                (rol, rol),
             )
             return cursor.fetchall()
         finally:

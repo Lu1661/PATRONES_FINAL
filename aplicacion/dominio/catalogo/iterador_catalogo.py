@@ -23,12 +23,15 @@ class CatalogoProductos:
     def __iter__(self):
         return IteradorCatalogo(self.__productos)
 
-    def obtener_pagina(self, pagina, por_pagina=8):
+    def obtener_pagina(self, pagina, por_pagina=10):
         pagina = max(int(pagina), 1)
         inicio = (pagina - 1) * por_pagina
         fin = inicio + por_pagina
         total = len(self.__productos)
         paginas = max((total + por_pagina - 1) // por_pagina, 1)
+        pagina = min(pagina, paginas)
+        inicio = (pagina - 1) * por_pagina
+        fin = inicio + por_pagina
         return {
             "elementos": list(IteradorCatalogo(self.__productos[inicio:fin])),
             "pagina": pagina,

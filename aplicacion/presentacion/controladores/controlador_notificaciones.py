@@ -1,4 +1,5 @@
-from flask import Blueprint, current_app, render_template
+from flask import Blueprint, current_app, render_template, request
+from aplicacion.dominio.catalogo.paginacion import paginar
 
 from aplicacion.presentacion.controladores.seguridad_web import roles_requeridos, usuario_actual
 
@@ -7,11 +8,12 @@ notificaciones_bp = Blueprint("notificaciones", __name__, url_prefix="/alertas")
 
 
 @notificaciones_bp.get("")
-@roles_requeridos("Gerente", "Compras")
+@roles_requeridos("Administrador", "Gerente", "Compras")
 def panel():
     usuario = usuario_actual()
     registros = current_app.extensions["servicios"]["notificaciones"].listar_por_rol(
         usuario["rol"]
     )
-    return render_template("notificaciones.html", notificaciones=registros, usuario=usuario)
+    pagina = paginar(registros, request.args.get("pagina", 1))
+    return render_template("notificaciones.html", notificaciones=pagina["elementos"], paginacion=pagina, usuario=usuario)
 

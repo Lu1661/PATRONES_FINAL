@@ -1,35 +1,52 @@
+{% from '_iconos.html' import icono %}
 <!doctype html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <title>Ingresar | TechSolutions</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/interfaz.css') }}">
 </head>
 <body class="pagina-login">
     <section class="login-tarjeta">
         <div class="login-presentacion">
-            <span class="marca-simbolo grande">TS</span>
+            <div class="login-marca"><small>GESTIÓN EMPRESARIAL</small></div>
+            <div class="login-ilustracion" aria-hidden="true">
+                <svg class="ilustracion-corporativa" viewBox="0 0 280 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="140" cy="87" r="75" fill="#6ABFB0" fill-opacity=".05"/>
+                    <circle cx="140" cy="87" r="62" stroke="#9ACAC9" stroke-opacity=".15"/>
+                    <path d="M49 150h182" stroke="#88C9C0" stroke-opacity=".6" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M76 149V76l38-16v89M114 149V35l53 15v99M167 149V82l37 15v52" fill="#A4D7D4" fill-opacity=".06" stroke="#A4D7D4" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M128 61h10m12 5h5m-27 13h10m12 5h5m-27 13h10m12 5h5m-27 13h10m12 5h5M88 87h12m-12 17h12m-12 17h12m79-17h12m-12 17h12" stroke="#7AB8B3" stroke-width="2" stroke-linecap="round"/>
+                    <path d="M132 149v-17h18v17" stroke="#A4D7D4" stroke-width="2"/>
+                    <circle cx="199" cy="52" r="17" fill="#1E5D61" stroke="#79C8B8" stroke-opacity=".7"/>
+                    <path d="m191 52 5 5 10-10" stroke="#A3DFD0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
             <h1>TechSolutions</h1>
             <p>Plataforma de gestión para ventas, inventario, pagos y reportes financieros.</p>
+            <span class="login-firma">Una plataforma. Toda tu operación.</span>
         </div>
         <form class="login-formulario" method="post">
             <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
             <small>ACCESO SEGURO</small>
             <h2>Iniciar sesión</h2>
+            <p class="login-ayuda">Bienvenido. Ingresa con tu cuenta para continuar.</p>
             {% with mensajes = get_flashed_messages(with_categories=true) %}
                 {% for categoria, mensaje in mensajes %}
-                <div class="alerta {{ categoria }}">{{ mensaje }}</div>
+                <div class="alerta {{ categoria }}" role="alert"><div class="alerta-contenido">{{ mensaje }}</div><button type="button" class="alerta-cerrar" aria-label="Cerrar mensaje" title="Cerrar mensaje">&times;</button></div>
                 {% endfor %}
             {% endwith %}
             {% if bloqueo_segundos %}
             <div class="alerta error" data-bloqueo-segundos="{{ bloqueo_segundos }}">
-                Intente nuevamente en <strong data-contador-bloqueo></strong>.
+                <div class="alerta-contenido">Intente nuevamente en <strong data-contador-bloqueo></strong>.</div><button type="button" class="alerta-cerrar" aria-label="Cerrar mensaje" title="Cerrar mensaje">&times;</button>
             </div>
             {% endif %}
-            <label>Usuario<input name="usuario" autocomplete="username" required></label>
+            <label>Usuario<input name="usuario" autocomplete="username" placeholder="Tu nombre de usuario" required></label>
             <label>Contraseña<input type="password" name="password" autocomplete="current-password" required></label>
-            <button class="boton-primario ancho" type="submit" {% if bloqueo_segundos %}disabled{% endif %}>Ingresar al sistema</button>
+            <button class="boton-primario ancho" type="submit" {% if bloqueo_segundos %}disabled{% endif %}>Ingresar al sistema {{ icono('flecha') }}</button>
         </form>
     </section>
     <script src="{{ url_for('static', filename='js/principal.js') }}"></script>

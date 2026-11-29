@@ -1,0 +1,8 @@
+Imagen: oficina-fondo.jpg
+Título: An Empty Office
+Autor: cottonbro studio
+Fuente: https://www.pexels.com/photo/an-empty-office-5483236/
+Descarga: https://images.pexels.com/photos/5483236/pexels-photo-5483236.jpeg?auto=compress&cs=tinysrgb&w=1920&q=80
+Licencia: https://www.pexels.com/license/
+Descargada: 28 de noviembre de 2026.
+La transparencia se aplica mediante CSS; se conserva la fotografía descargada.

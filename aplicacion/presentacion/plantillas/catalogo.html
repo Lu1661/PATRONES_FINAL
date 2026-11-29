@@ -3,25 +3,30 @@
 {% block encabezado %}Catálogo de productos{% endblock %}
 {% block contenido %}
 <section class="portada-modulo"><div><small>PRODUCTOS</small><h1>Catálogo empresarial</h1><p>Recorre los productos mediante búsqueda y paginación.</p></div></section>
-{% if usuario.rol in ['Administrador', 'Compras'] %}
+{% if usuario.rol in ['Administrador', 'Gerente', 'Compras'] %}
 <details class="tarjeta bloque-desplegable"><summary>Registrar nuevo producto</summary>
     <form method="post" action="{{ url_for('catalogo.crear') }}" class="formulario">
         <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-        <div class="campos-tres"><label>Código<input name="codigo" required></label><label>Nombre<input name="nombre" required></label><label>Categoría<input name="categoria" required></label></div>
-        <label>Descripción<input name="descripcion" required></label>
-        <div class="campos-tres"><label>Precio base<input type="number" step="0.01" name="precio_base" required></label><label>Stock inicial<input type="number" name="stock" required></label><label>Stock mínimo<input type="number" name="stock_minimo" required></label></div>
+        <div class="campos-tres"><label>Código<input name="codigo" maxlength="25" required></label><label>Nombre<input name="nombre" maxlength="120" required></label><div class="selector-producto" data-selector-lista data-nombre-lista="categoría"><label id="etiqueta-categoria" for="categoria-producto">Categoría</label><select name="categoria" id="categoria-producto" required data-selector-categoria><option value="__nueva_categoria__">＋ Agregar nueva categoría</option><option value="" selected>Seleccionar categoría</option>{% for categoria in categorias %}<option value="{{ categoria.nombre }}">{{ categoria.nombre }}</option>{% endfor %}</select><small class="ayuda-campo" data-categoria-feedback role="status"></small></div></div>
+        <label>Descripción<input name="descripcion" maxlength="255" required></label>
+        <div class="campos-tres"><label>Precio base (S/)<input type="number" step="0.01" min="0.01" name="precio_base" required></label><label>Stock inicial<input type="number" min="0" name="stock" required></label><label>Stock mínimo<input type="number" min="0" name="stock_minimo" required></label></div>
         <button class="boton-primario" type="submit">Guardar producto</button>
     </form>
 </details>
+<dialog id="modal-categoria" class="modal-categoria" aria-labelledby="titulo-modal-categoria">
+    <form method="post" action="{{ url_for('catalogo.crear_categoria') }}" class="formulario" data-form-categoria>
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <div class="modal-cabecera"><div><small>CATÁLOGO</small><h2 id="titulo-modal-categoria">Nueva categoría</h2></div><button type="button" class="boton-neutro modal-cerrar" aria-label="Cerrar ventana" data-cerrar-modal>&times;</button></div>
+        <label>Nombre de la categoría<input name="nombre" maxlength="60" autocomplete="off" placeholder="Ejemplo: Videoconferencia" required></label>
+        <p class="modal-error" role="alert" data-error-categoria hidden></p>
+        <div class="modal-acciones"><button type="button" class="boton-neutro" data-cerrar-modal>Cancelar</button><button type="submit" class="boton-verde">Guardar categoría</button></div>
+    </form>
+</dialog>
 {% endif %}
 <section class="tarjeta">
-    <div class="titulo-tarjeta titulo-con-filtro"><div><small>LISTADO</small><h2>Productos disponibles</h2></div><form method="get"><input name="buscar" value="{{ buscar }}" placeholder="Buscar por código, nombre o categoría"><button class="boton-secundario">Buscar</button></form></div>
-    <div class="catalogo-tarjetas">
-        {% for producto in catalogo.elementos %}
-        <article><span>{{ producto.categoria }}</span><h3>{{ producto.nombre }}</h3><small>{{ producto.codigo }}</small><p>{{ producto.descripcion }}</p><div><b>S/ {{ '%.2f'|format(producto.precio_base|float) }}</b><em>Stock: {{ producto.stock }}</em></div></article>
-        {% else %}<p class="vacio">No se encontraron productos.</p>{% endfor %}
-    </div>
-    <div class="paginacion"><a class="{{ 'deshabilitado' if catalogo.pagina <= 1 }}" href="?buscar={{ buscar }}&pagina={{ catalogo.pagina - 1 }}">Anterior</a><span>Página {{ catalogo.pagina }} de {{ catalogo.paginas }}</span><a class="{{ 'deshabilitado' if catalogo.pagina >= catalogo.paginas }}" href="?buscar={{ buscar }}&pagina={{ catalogo.pagina + 1 }}">Siguiente</a></div>
+    <div class="titulo-tarjeta titulo-con-filtro"><div><small>LISTADO</small><h2>Productos disponibles</h2></div><form method="get" role="search" data-busqueda-catalogo><input type="search" name="buscar" value="{{ buscar }}" aria-label="Buscar productos" aria-controls="resultados-catalogo" placeholder="Código, nombre o categoría" autocomplete="off"></form></div>
+    <p class="estado-busqueda" role="status" data-estado-busqueda></p>
+    <div id="resultados-catalogo" aria-live="polite" aria-busy="false">{% include '_productos_catalogo.html' %}</div>
 </section>
 {% endblock %}
 

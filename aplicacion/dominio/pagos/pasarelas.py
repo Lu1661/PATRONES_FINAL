@@ -52,7 +52,23 @@ class AdaptadorPlin(ProcesadorPago):
         return {"referencia": referencia, "estado": "APROBADO" if aprobado else "RECHAZADO"}
 
 
-def crear_adaptador(codigo):
+class ServicioPagoRegistrado:
+    """Mismo entorno de demostración de los proveedores incluidos inicialmente."""
+    def autorizar(self, codigo, importe, concepto):
+        return {"operacion": f"{codigo}-{uuid.uuid4().hex[:10].upper()}", "aprobado": True}
+
+
+class AdaptadorPasarelaRegistrada(ProcesadorPago):
+    def __init__(self, codigo, servicio=None):
+        self.codigo = codigo
+        self.servicio = servicio or ServicioPagoRegistrado()
+
+    def procesar(self, monto, descripcion):
+        respuesta = self.servicio.autorizar(self.codigo, monto, descripcion)
+        return {"referencia": respuesta["operacion"], "estado": "APROBADO" if respuesta["aprobado"] else "RECHAZADO"}
+
+
+def crear_adaptador(codigo, registrada=False):
     adaptadores = {
         "PAYPAL": AdaptadorPayPal,
         "YAPE": AdaptadorYape,
@@ -60,6 +76,8 @@ def crear_adaptador(codigo):
     }
     clase = adaptadores.get(codigo)
     if not clase:
+        if registrada:
+            return AdaptadorPasarelaRegistrada(codigo)
         raise ValueError("La pasarela seleccionada no está disponible.")
     return clase()
 

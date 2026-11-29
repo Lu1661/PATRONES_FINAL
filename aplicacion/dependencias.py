@@ -22,7 +22,7 @@ def construir_servicios():
     return {
         "autenticacion": ServicioAutenticacion(usuarios),
         "configuracion": ServicioConfiguracion(configuracion),
-        "productos": ServicioProductos(productos),
+        "productos": ServicioProductos(productos, notificaciones),
         "pedidos": ServicioPedidos(pedidos, productos, configuracion, notificaciones),
         "reportes": ServicioReportes(reportes),
         "notificaciones": notificaciones,

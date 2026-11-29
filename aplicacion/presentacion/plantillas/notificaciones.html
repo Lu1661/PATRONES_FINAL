@@ -2,7 +2,7 @@
 {% block titulo %}Alertas | TechSolutions{% endblock %}
 {% block encabezado %}Alertas de inventario{% endblock %}
 {% block contenido %}
-<section class="portada-modulo"><div><small>OBSERVER</small><h1>Notificaciones de stock bajo</h1><p>Alertas generadas automáticamente para el rol {{ usuario.rol }}.</p></div></section>
-<section class="tarjeta"><div class="titulo-tarjeta"><small>ÚLTIMOS AVISOS</small><h2>Productos por reponer</h2></div><div class="lista-alertas">{% for aviso in notificaciones %}<article><span>!</span><div><b>{{ aviso.producto }}</b><p>{{ aviso.mensaje }}</p><small>{{ aviso.fecha_creacion }}</small></div></article>{% else %}<p class="vacio">No existen alertas para este rol.</p>{% endfor %}</div></section>
+<section class="portada-modulo"><div><small>SEGUIMIENTO DE INVENTARIO</small><h1>Notificaciones de stock bajo</h1><p>{{ 'Supervisa todas las alertas de inventario.' if usuario.rol == 'Administrador' else 'Alertas generadas automáticamente para el rol ' ~ usuario.rol ~ '.' }}</p></div></section>
+<section class="tarjeta"><div class="titulo-tarjeta"><small>ÚLTIMOS AVISOS</small><h2>Productos por reponer</h2></div><div class="lista-alertas">{% for aviso in notificaciones %}<article><span>!</span><div><b>{{ aviso.producto }}</b><p>{{ aviso.mensaje }}</p><small>{{ aviso.fecha_creacion }}</small></div></article>{% else %}<p class="vacio">No existen alertas para este rol.</p>{% endfor %}</div>{% include '_paginacion.html' %}</section>
 {% endblock %}
 

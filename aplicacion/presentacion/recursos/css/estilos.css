@@ -19,8 +19,6 @@ a { color: inherit; text-decoration: none; }
 
 .barra-lateral { position: fixed; inset: 0 auto 0 0; width: 225px; padding: 22px 16px; color: white; background: linear-gradient(180deg, var(--azul-950), #154661); z-index: 5; }
 .marca { display: flex; gap: 11px; align-items: center; padding-bottom: 22px; border-bottom: 1px solid rgba(255,255,255,.14); }
-.marca-simbolo { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 9px; color: var(--azul-950); background: #fff; font-weight: 800; }
-.marca-simbolo.grande { width: 58px; height: 58px; font-size: 20px; }
 .marca strong, .marca small { display: block; }
 .marca small { margin-top: 3px; color: #abc1d0; font-size: 11px; }
 .barra-lateral nav { margin-top: 28px; display: grid; gap: 7px; }

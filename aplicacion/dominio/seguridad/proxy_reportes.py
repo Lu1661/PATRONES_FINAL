@@ -10,14 +10,18 @@ class ServicioReportesReal:
 
 
 class ProxyReportes:
-    ROLES_PERMITIDOS = {"Gerente", "Contador"}
+    ROLES_PERMITIDOS = {"Administrador", "Gerente", "Contador"}
 
-    def __init__(self, servicio_real, usuario):
+    def __init__(self, servicio_real, usuario, fabrica=None):
         self.servicio_real = servicio_real
         self.usuario = usuario
+        self._fabrica = fabrica
 
     def generar(self, fecha_desde, fecha_hasta):
         if not self.usuario or self.usuario.get("rol") not in self.ROLES_PERMITIDOS:
-            raise PermissionError("Solo los roles Gerente y Contador pueden acceder al reporte completo.")
+            raise PermissionError("Solo los roles Administrador, Gerente y Contador pueden acceder al reporte completo.")
+        if self.servicio_real is None:
+            # La fábrica solo se invoca después de autorizar al usuario.
+            self.servicio_real = self._fabrica()
         return self.servicio_real.generar(fecha_desde, fecha_hasta)
 

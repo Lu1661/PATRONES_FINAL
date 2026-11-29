@@ -1,0 +1,7 @@
+<p class="total-productos">{{ catalogo.total }} {{ 'producto encontrado' if catalogo.total == 1 else 'productos encontrados' }}</p>
+<div class="catalogo-tarjetas">
+    {% for producto in catalogo.elementos %}
+    <article><span>{{ producto.categoria }}</span><h3>{{ producto.nombre }}</h3><small>{{ producto.codigo }}</small><p>{{ producto.descripcion }}</p><div><b>S/ {{ '%.2f'|format(producto.precio_base|float) }}</b><em>Stock: {{ producto.stock }}</em></div></article>
+    {% else %}<p class="vacio">No se encontraron productos.</p>{% endfor %}
+</div>
+{% with paginacion=catalogo %}{% include '_paginacion.html' %}{% endwith %}

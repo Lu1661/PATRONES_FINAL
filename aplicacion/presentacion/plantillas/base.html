@@ -1,58 +1,68 @@
+{% from '_iconos.html' import icono %}
 <!doctype html>
 <html lang="es">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
     <title>{% block titulo %}TechSolutions{% endblock %}</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/estilos.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/interfaz.css') }}">
 </head>
 <body>
-    <aside class="barra-lateral">
+    <a class="saltar-contenido" href="#contenido">Ir al contenido</a>
+    <button class="fondo-menu" type="button" aria-label="Cerrar menú" tabindex="-1"></button>
+    <aside class="barra-lateral" id="menu-principal">
         <div class="marca">
-            <span class="marca-simbolo">TS</span>
             <div><strong>TechSolutions</strong><small>Gestión empresarial</small></div>
         </div>
-        <nav>
-            <a class="{{ 'activo' if request.endpoint == 'inicio.panel' else '' }}" href="{{ url_for('inicio.panel') }}">⌂ <span>Resumen</span></a>
-            {% if usuario.rol == 'Administrador' %}
-            <a class="{{ 'activo' if request.blueprint == 'configuracion' else '' }}" href="{{ url_for('configuracion.panel') }}">⚙ <span>Configuración</span></a>
+        <p class="nav-seccion">ESPACIO DE TRABAJO</p>
+        <nav aria-label="Menú principal">
+            <a class="{{ 'activo' if request.endpoint == 'inicio.panel' else '' }}" {% if request.endpoint == 'inicio.panel' %}aria-current="page"{% endif %} href="{{ url_for('inicio.panel') }}">{{ icono('resumen') }} <span>Resumen</span></a>
+            {% if usuario.rol in ['Administrador', 'Gerente'] %}
+            <a class="{{ 'activo' if request.blueprint == 'configuracion' else '' }}" {% if request.blueprint == 'configuracion' %}aria-current="page"{% endif %} href="{{ url_for('configuracion.panel') }}">{{ icono('configuracion') }} <span>Configuración</span></a>
             {% endif %}
-            <a class="{{ 'activo' if request.blueprint == 'catalogo' else '' }}" href="{{ url_for('catalogo.listar') }}">▦ <span>Catálogo</span></a>
+            <a class="{{ 'activo' if request.blueprint == 'catalogo' else '' }}" {% if request.blueprint == 'catalogo' %}aria-current="page"{% endif %} href="{{ url_for('catalogo.listar') }}">{{ icono('catalogo') }} <span>Catálogo</span></a>
             {% if usuario.rol in ['Administrador', 'Gerente', 'Compras'] %}
-            <a class="{{ 'activo' if request.blueprint == 'inventario' else '' }}" href="{{ url_for('inventario.panel') }}">▣ <span>Inventario</span></a>
+            <a class="{{ 'activo' if request.blueprint == 'inventario' else '' }}" {% if request.blueprint == 'inventario' %}aria-current="page"{% endif %} href="{{ url_for('inventario.panel') }}">{{ icono('inventario') }} <span>Inventario</span></a>
             {% endif %}
-            <a class="{{ 'activo' if request.blueprint == 'pedidos' else '' }}" href="{{ url_for('pedidos.panel') }}">▤ <span>Pedidos</span></a>
-            {% if usuario.rol in ['Gerente', 'Contador'] %}
-            <a class="{{ 'activo' if request.blueprint == 'reportes' else '' }}" href="{{ url_for('reportes.panel') }}">▥ <span>Reportes</span></a>
+            {% if usuario.rol in ['Administrador', 'Gerente', 'Vendedor'] %}
+            <a class="{{ 'activo' if request.blueprint == 'pedidos' else '' }}" {% if request.blueprint == 'pedidos' %}aria-current="page"{% endif %} href="{{ url_for('pedidos.panel') }}">{{ icono('pedidos') }} <span>Pedidos</span></a>
             {% endif %}
-            {% if usuario.rol in ['Gerente', 'Compras'] %}
-            <a class="{{ 'activo' if request.blueprint == 'notificaciones' else '' }}" href="{{ url_for('notificaciones.panel') }}">◉ <span>Alertas</span></a>
+            {% if usuario.rol in ['Administrador', 'Gerente', 'Contador'] %}
+            <a class="{{ 'activo' if request.blueprint == 'reportes' else '' }}" {% if request.blueprint == 'reportes' %}aria-current="page"{% endif %} href="{{ url_for('reportes.panel') }}">{{ icono('reportes') }} <span>Reportes</span></a>
+            {% endif %}
+            {% if usuario.rol in ['Administrador', 'Gerente', 'Compras'] %}
+            <a class="{{ 'activo' if request.blueprint == 'notificaciones' else '' }}" {% if request.blueprint == 'notificaciones' %}aria-current="page"{% endif %} href="{{ url_for('notificaciones.panel') }}">{{ icono('alertas') }} <span>Alertas</span></a>
             {% endif %}
         </nav>
+        <div class="lateral-pie">{{ icono('escudo') }}<div><strong>Tu operación, conectada.</strong><small>Ventas · Inventario · Pagos</small></div></div>
     </aside>
 
     <div class="estructura">
         <header class="cabecera">
-            <div><small>PLATAFORMA EMPRESARIAL</small><strong>{% block encabezado %}TechSolutions{% endblock %}</strong></div>
+            <div class="cabecera-titulo"><button type="button" class="boton-menu" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">{{ icono('menu') }}</button><div><small>TECHSOLUTIONS / GESTIÓN</small><strong>{% block encabezado %}TechSolutions{% endblock %}</strong></div></div>
             <div class="usuario-cabecera">
-                <span><b>{{ usuario.nombre_usuario }}</b> · {{ usuario.rol }}</span>
+                <div class="identidad"><span class="avatar">{{ usuario.nombre_usuario[:1]|upper }}</span><div><b>{{ usuario.nombre_usuario }}</b><small>{{ usuario.rol }}</small></div></div>
                 <form method="post" action="{{ url_for('autenticacion.cerrar_sesion') }}">
                     <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
-                    <button class="boton-secundario" type="submit">Cerrar sesión</button>
+                    <button class="boton-neutro cerrar-sesion" type="submit">{{ icono('salir') }}<span>Cerrar sesión</span></button>
                 </form>
             </div>
         </header>
 
-        <main class="contenido">
+        <main class="contenido" id="contenido" tabindex="-1">
             {% with mensajes = get_flashed_messages(with_categories=true) %}
                 {% for categoria, mensaje in mensajes %}
-                <div class="alerta {{ categoria }}">{{ mensaje }}</div>
+                <div class="alerta {{ categoria }}" role="status"><div class="alerta-contenido">{{ mensaje }}</div><button type="button" class="alerta-cerrar" aria-label="Cerrar mensaje" title="Cerrar mensaje">&times;</button></div>
                 {% endfor %}
             {% endwith %}
             {% block contenido %}{% endblock %}
         </main>
     </div>
     <script src="{{ url_for('static', filename='js/principal.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/catalogo.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/configuracion.js') }}"></script>
 </body>
 </html>
 

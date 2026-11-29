@@ -1,4 +1,3 @@
-import ejecutar
 
 
 def iniciar(cliente, usuario, password):
@@ -9,8 +8,8 @@ def iniciar(cliente, usuario, password):
     )
 
 
-def test_login_catalogo_y_control_de_reportes():
-    aplicacion = ejecutar.aplicacion
+def test_login_catalogo_y_control_de_reportes(app_mysql):
+    aplicacion = app_mysql
     aplicacion.config.update(TESTING=True)
 
     with aplicacion.test_client() as cliente:
@@ -18,7 +17,7 @@ def test_login_catalogo_y_control_de_reportes():
         assert respuesta.status_code == 200
         assert "Resumen general" in respuesta.get_data(as_text=True)
         assert cliente.get("/catalogo").status_code == 200
-        assert cliente.get("/reportes").status_code == 403
+        assert cliente.get("/reportes").status_code == 200
 
     with aplicacion.test_client() as cliente:
         respuesta = iniciar(cliente, "gerente", "TechSolutions#Ger26!")
@@ -28,10 +27,10 @@ def test_login_catalogo_y_control_de_reportes():
         assert "Reporte financiero completo" in reporte.get_data(as_text=True)
 
 
-def test_rutas_limpias_salud_y_bloqueo_de_login():
+def test_rutas_limpias_salud_y_bloqueo_de_login(app_mysql):
     import hashlib
 
-    aplicacion = ejecutar.aplicacion
+    aplicacion = app_mysql
     aplicacion.config.update(TESTING=True)
     repositorio = aplicacion.extensions["servicios"]["autenticacion"].repositorio
     clave = hashlib.sha256("127.0.0.1|usuario-inexistente".encode("utf-8")).hexdigest()

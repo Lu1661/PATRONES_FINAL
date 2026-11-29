@@ -1,6 +1,8 @@
 from flask import Blueprint, current_app, flash, redirect, render_template, request, url_for
 
 from aplicacion.presentacion.controladores.seguridad_web import roles_requeridos, usuario_actual
+from aplicacion.presentacion.controladores.errores_web import mostrar_error_operacion
+from aplicacion.dominio.catalogo.paginacion import paginar
 
 
 inventario_bp = Blueprint("inventario", __name__, url_prefix="/inventario")
@@ -19,7 +21,8 @@ def panel():
             )
             flash("Inventario actualizado.", "exito")
         except Exception as error:
-            flash(str(error), "error")
-        return redirect(url_for("inventario.panel"))
-    return render_template("inventario.html", productos=servicio.listar_todos(), usuario=usuario_actual())
+            mostrar_error_operacion(error)
+        return redirect(url_for("inventario.panel", pagina=request.args.get("pagina", 1, type=int)))
+    pagina = paginar(servicio.listar_todos(), request.args.get("pagina", 1))
+    return render_template("inventario.html", productos=pagina["elementos"], paginacion=pagina, usuario=usuario_actual())
 
