@@ -55,8 +55,8 @@ def test_alertas_accesibles_mas_alla_de_cincuenta(app, client):
     activas = app.extensions["servicios"]["notificaciones"].listar_stock_bajo("Gerente")
     assert len(activas) >= 65
     ultima = client.get(f"/alertas?pagina={(len(activas) + 9) // 10}")
-    assert primera.text.count("<article>") == 10
-    assert 0 < ultima.text.count("<article>") <= 10
+    assert primera.text.count('<article class="') == 10
+    assert 0 < ultima.text.count('<article class="') <= 10
     assert activas[-1]["codigo"] in ultima.text
 
 

@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
     document.querySelectorAll("form").forEach((formulario) => {
         formulario.addEventListener("submit", (evento) => {
-            if (evento.defaultPrevented || formulario.matches("[data-form-categoria], [data-busqueda-catalogo]")) return;
+            if (evento.defaultPrevented || formulario.matches("[data-form-categoria], [data-busqueda-catalogo], [data-filtros-listado]")) return;
             const boton = formulario.querySelector("button[type='submit'], button:not([type])");
             if (boton && !boton.disabled) {
                 boton.dataset.textoOriginal = boton.textContent;

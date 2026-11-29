@@ -80,7 +80,7 @@ El acceso aplica sesiones seguras, protección CSRF y bloqueo temporal de diez m
 python -m pytest
 ```
 
-La suite contiene 91 casos: 10 unitarios y 81 de integración. MySQL debe estar iniciado y la base local inicializada, incluida la ampliación `base_datos/04_categorias_y_productos.sql`. Las credenciales se toman de las variables `MYSQL_*` o del archivo privado externo usado para el arranque.
+La suite contiene 110 casos: 10 unitarios y 100 de integración. MySQL debe estar iniciado y la base local inicializada, incluida la ampliación `base_datos/04_categorias_y_productos.sql`. Las credenciales se toman de las variables `MYSQL_*` o del archivo privado externo usado para el arranque.
 
 Las pruebas de integración copian los datos a tablas `TEMPORARY`, privadas de su conexión, y destruyen esas copias al cerrar. No importan `ejecutar.py`, no actualizan usuarios reales ni guardan pedidos o ajustes en las tablas permanentes. El usuario MySQL necesita permiso `CREATE TEMPORARY TABLES`. Las copias conservan índices y restricciones CHECK; MySQL no admite claves foráneas en tablas temporales, por lo que estas pruebas no certifican restricciones referenciales ni concurrencia entre conexiones.
 
@@ -91,6 +91,10 @@ Un pedido procesado y pagado queda cerrado: no permite aplicar descuentos, cance
 Crear un pedido exige que su cantidad no supere el stock actual, tanto en el formulario como en el servidor. El stock se descuenta al pagar, cuando vuelve a comprobarse dentro de la transacción para impedir vender existencias agotadas por otra operación. La creación del pedido no reserva existencias.
 
 Alertas muestra todos los productos activos cuyo stock actual es menor que su mínimo, con una sola alerta por producto y páginas de diez. Incluye productos cargados sin un aviso histórico previo. Al alcanzar o superar el mínimo, el producto sale de las alertas activas. Los avisos registrados mediante Observer se conservan como historial.
+
+Las alertas se presentan en cards: cinco columnas y dos filas por página en escritorio, con distribución adaptable en móvil. El stock bajo se resalta en amarillo y el stock en cero en rojo.
+
+Historial de Pedidos filtra por número, cliente, producto, importe total (mayor, menor o igual) y estado. Inventario filtra por código, producto, stock, mínimo y estado (Disponible, Stock bajo o Sin stock). Los filtros se combinan, se aplican sobre todo el listado antes de paginar y actualizan únicamente los resultados al escribir o seleccionar, sin botón Filtrar. Cambiar filtros vuelve a la primera página; la navegación y el guardado de inventario conservan los criterios. El borrador de Crear pedido no se pierde al filtrar su historial.
 
 La ampliación agrega la tabla `categorias`, conserva las seis categorías anteriores e incorpora 30 productos tecnológicos con stock de 1 a 5 y mínimo de 6. El script puede ejecutarse nuevamente sin duplicar ni sobrescribir productos existentes. Administrador, Gerente y Compras pueden registrar categorías y productos. Los cinco roles disponen de búsqueda de catálogo; la selección de productos en Pedidos corresponde a los roles autorizados para ese módulo. «Agregar nueva categoría» encabeza la lista, conservando la selección inicial vacía.
 

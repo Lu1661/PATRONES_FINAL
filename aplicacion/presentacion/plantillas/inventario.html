@@ -1,14 +1,21 @@
 {% extends 'base.html' %}
+{% from '_filtros_listados.html' import numero %}
 {% block titulo %}Inventario | TechSolutions{% endblock %}
 {% block encabezado %}Inventario{% endblock %}
 {% block contenido %}
 <section class="portada-modulo"><div><small>EXISTENCIAS</small><h1>Control de inventario</h1><p>Configura el stock disponible y el nivel mínimo de cada producto.</p></div></section>
-<section class="tarjeta">
-    <div class="titulo-tarjeta"><small>CONTROL DE EXISTENCIAS</small><h2>Productos y niveles mínimos</h2><p>Ajusta las unidades disponibles y el umbral de reposición.</p></div>
-    <div class="tabla-contenedor"><table><thead><tr><th>Código</th><th>Producto</th><th>Stock</th><th>Mínimo</th><th>Estado</th><th>Actualizar</th></tr></thead><tbody>
-    {% for producto in productos %}<tr><td><b>{{ producto.codigo }}</b></td><td>{{ producto.nombre }}</td><td>{{ producto.stock }}</td><td>{{ producto.stock_minimo }}</td><td><span class="estado {{ 'peligro' if producto.stock < producto.stock_minimo else 'correcto' }}">{{ 'Stock bajo' if producto.stock < producto.stock_minimo else 'Disponible' }}</span></td><td><form method="post" class="formulario-lineal"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><input type="hidden" name="id_producto" value="{{ producto.id_producto }}"><input type="number" name="stock" value="{{ producto.stock }}" min="0"><input type="number" name="stock_minimo" value="{{ producto.stock_minimo }}" min="0"><button class="boton-secundario">Guardar</button></form></td></tr>{% endfor %}
-    </tbody></table></div>
-    {% include '_paginacion.html' %}
+<section class="tarjeta" data-listado-dinamico>
+    <div class="titulo-tarjeta cabecera-con-filtros"><div><small>CONTROL DE EXISTENCIAS</small><h2>Productos y niveles mínimos</h2><p>Ajusta las unidades disponibles y el umbral de reposición.</p></div>
+        <form method="get" action="{{ url_for('inventario.panel') }}" class="filtros-listado filtros-inventario" data-filtros-listado role="search" aria-label="Filtros de inventario">
+            <label>Código<input type="search" name="codigo" placeholder="Código del producto" maxlength="25" value="{{ filtros.codigo }}" autocomplete="off"></label>
+            <label>Producto<input type="search" name="producto" placeholder="Nombre del producto" maxlength="120" value="{{ filtros.producto }}" autocomplete="off"></label>
+            {{ numero('stock', 'Stock', filtros) }}
+            {{ numero('minimo', 'Mínimo', filtros) }}
+            <label>Estado<select name="estado"><option value="">Todos</option>{% for valor, texto in [('disponible', 'Disponible'), ('bajo', 'Stock bajo'), ('sin_stock', 'Sin stock')] %}<option value="{{ valor }}" {{ 'selected' if filtros.estado == valor }}>{{ texto }}</option>{% endfor %}</select></label>
+        </form>
+    </div>
+    <p class="estado-listado" data-estado-listado role="status"></p>
+    <div id="resultados-inventario" data-resultados-listado aria-live="polite" aria-busy="false">{% include '_listado_inventario.html' %}</div>
 </section>
 {% endblock %}
 

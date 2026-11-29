@@ -68,7 +68,7 @@ def test_alertas_incluyen_todos_los_productos_bajo_minimo_y_paginan(app, client,
     for pagina in range(1, math.ceil(len(alertas) / 10) + 1):
         html = client.get(f"/alertas?pagina={pagina}").text
         tramo = alertas[(pagina - 1) * 10:pagina * 10]
-        assert html.count("<article>") == len(tramo)
+        assert html.count('<article class="') == len(tramo)
         assert all(a["codigo"] in html for a in tramo)
 
 

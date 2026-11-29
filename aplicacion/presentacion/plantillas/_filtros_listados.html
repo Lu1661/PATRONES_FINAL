@@ -1,0 +1,6 @@
+{% macro numero(nombre, etiqueta, filtros, paso='1') %}
+<div class="filtro-numero"><span class="etiqueta-filtro">{{ etiqueta }}</span><div class="control-comparacion">
+    <select name="{{ nombre }}_op" aria-label="Comparación de {{ etiqueta }}">{% for valor, texto in [('igual', 'Igual a'), ('mayor', 'Mayor que'), ('menor', 'Menor que')] %}<option value="{{ valor }}" {{ 'selected' if (filtros.get(nombre ~ '_op') or 'igual') == valor }}>{{ texto }}</option>{% endfor %}</select>
+    <input type="number" name="{{ nombre }}" aria-label="{{ etiqueta }}" min="0" step="{{ paso }}" placeholder="Valor" value="{{ filtros.get(nombre, '') }}">
+</div></div>
+{% endmacro %}

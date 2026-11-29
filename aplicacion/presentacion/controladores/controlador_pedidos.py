@@ -10,6 +10,7 @@ from aplicacion.dominio.pedidos.comandos_pedido import (
 from aplicacion.presentacion.controladores.seguridad_web import roles_requeridos, usuario_actual
 from aplicacion.presentacion.controladores.errores_web import mostrar_error_operacion
 from aplicacion.dominio.catalogo.paginacion import paginar
+from aplicacion.dominio.catalogo.filtros_listados import FILTROS_PEDIDOS, filtrar_pedidos
 
 
 pedidos_bp = Blueprint("pedidos", __name__, url_prefix="/pedidos")
@@ -28,10 +29,19 @@ def panel():
             return redirect(url_for("pedidos.detalle", id_pedido=id_pedido))
         except Exception as error:
             mostrar_error_operacion(error)
-    pagina = paginar(servicios["pedidos"].listar(), request.args.get("pagina", 1))
+    filtros = {campo: request.args.get(campo, "") for campo in FILTROS_PEDIDOS}
+    error_filtros = None
+    try:
+        registros = filtrar_pedidos(servicios["pedidos"].listar(), filtros)
+    except ValueError as error:
+        registros, error_filtros = [], str(error)
+    pagina = paginar(registros, request.args.get("pagina", 1))
+    if request.method == "GET" and request.headers.get("X-Listado-Parcial") == "1":
+        return render_template("_listado_pedidos.html", pedidos=pagina["elementos"], paginacion=pagina, error_filtros=error_filtros)
     return render_template(
         "pedidos.html",
         pedidos=pagina["elementos"], paginacion=pagina,
+        filtros=filtros, error_filtros=error_filtros,
         productos=servicios["productos"].listar_todos(),
         pasarelas=servicios["configuracion"].obtener()["pasarelas"],
         usuario=usuario,
