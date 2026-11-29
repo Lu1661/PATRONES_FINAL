@@ -46,6 +46,11 @@ class ServicioPedidos:
         cantidad = int(datos["cantidad"])
         if cantidad <= 0 or cantidad > 4294967295:
             raise ValueError("La cantidad debe ser mayor que cero.")
+        if cantidad > int(producto["stock"]):
+            raise ValueError(
+                f"No existe stock suficiente para crear el pedido. "
+                f"Disponible: {producto['stock']}; solicitado: {cantidad}."
+            )
 
         estrategia = crear_estrategia(self.configuracion.obtener_precio())
         precio = estrategia.calcular(producto["precio_base"])

@@ -11,7 +11,7 @@ notificaciones_bp = Blueprint("notificaciones", __name__, url_prefix="/alertas")
 @roles_requeridos("Administrador", "Gerente", "Compras")
 def panel():
     usuario = usuario_actual()
-    registros = current_app.extensions["servicios"]["notificaciones"].listar_por_rol(
+    registros = current_app.extensions["servicios"]["notificaciones"].listar_stock_bajo(
         usuario["rol"]
     )
     pagina = paginar(registros, request.args.get("pagina", 1))

@@ -17,6 +17,7 @@ def app(app_mysql):
         servicios["pedidos"].aplicar_descuento(ordenes[0], 1, porcentaje)
     for numero in range(65):
         servicios["notificaciones"].crear(id_producto, "Gerente", f"Aviso de revisión {numero:03d}")
+        servicios["productos"].crear(dict(codigo=f"QA-AVISO-{numero:03d}", nombre=f"Equipo por reponer {numero:03d}", descripcion="Equipo temporal de oficina", categoria="Pruebas", precio_base=20, stock=1, stock_minimo=5))
     for numero in range(12):
         servicios["configuracion"].crear_pasarela(f"QA_PAGO_{numero:02d}", f"Pasarela de revisión {numero:02d}")
     app_mysql.config["PEDIDO_REVISION"] = ordenes[0]
@@ -51,10 +52,12 @@ def test_alertas_accesibles_mas_alla_de_cincuenta(app, client):
     login(client, "gerente", "TechSolutions#Ger26!")
     assert len(app.extensions["servicios"]["notificaciones"].listar_por_rol("Gerente")) >= 65
     primera = client.get("/alertas")
-    septima = client.get("/alertas?pagina=7")
+    activas = app.extensions["servicios"]["notificaciones"].listar_stock_bajo("Gerente")
+    assert len(activas) >= 65
+    ultima = client.get(f"/alertas?pagina={(len(activas) + 9) // 10}")
     assert primera.text.count("<article>") == 10
-    assert 0 < septima.text.count("<article>") <= 10
-    assert "Aviso de revisión 000" in septima.text
+    assert 0 < ultima.text.count("<article>") <= 10
+    assert activas[-1]["codigo"] in ultima.text
 
 
 def test_historial_pedido_paginado_conserva_identificador(app, client):

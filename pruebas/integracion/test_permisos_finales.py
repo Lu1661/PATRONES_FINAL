@@ -73,13 +73,17 @@ def test_acceso_total_configuracion_y_reportes(app, client, usuario, password):
 
 
 def test_administrador_supervisa_alertas_de_ambos_roles(app, client):
-    id_producto = producto(app, "QA-ALERTAS-ADMIN")
+    id_producto = producto(app, "QA-ALERTAS-ADMIN", stock=1)
     repo = app.extensions["servicios"]["notificaciones"]
     repo.crear(id_producto, "Gerente", "Aviso de Gerencia")
     repo.crear(id_producto, "Compras", "Aviso de Compras")
     login(client)
     html = client.get("/alertas").text
-    assert "Aviso de Gerencia" in html and "Aviso de Compras" in html
+    assert "QA-ALERTAS-ADMIN" in html
+    historicas = repo.listar_por_rol("Administrador")
+    assert any(a["mensaje"] == "Aviso de Gerencia" for a in historicas)
+    assert any(a["mensaje"] == "Aviso de Compras" for a in historicas)
+    assert sum(a["id_producto"] == id_producto for a in repo.listar_stock_bajo("Administrador")) == 1
     assert all(aviso["rol_destino"] == "Compras" for aviso in repo.listar_por_rol("Compras"))
 
 

@@ -110,8 +110,9 @@ def test_pasarela_desactivada(app):
     app.extensions['servicios']['configuracion'].cambiar_pasarela('PLIN',True)
 
 def test_pago_sin_stock_rollback(app):
-    idp=producto(app,'QA-SIN-STOCK',stock=1)
+    idp=producto(app,'QA-SIN-STOCK',stock=2)
     servicio=app.extensions['servicios']['pedidos']; idpedido=pedido(app,idp,cantidad=2)
+    servicio.productos.actualizar_stock(idp,1)
     with pytest.raises(ValueError,match='stock suficiente'): servicio.procesar(idpedido,1)
     assert servicio.obtener(idpedido)['estado']=='Creado'
     assert servicio.productos.obtener(idp)['stock']==1
@@ -122,7 +123,12 @@ def test_observer_venta_notifica_ambos_roles(app,client):
     servicio=app.extensions['servicios']['pedidos']; servicio.procesar(pedido(app,idp,2),1)
     for usuario,password in [('gerente','TechSolutions#Ger26!'),('compras','TechSolutions#Comp26!')]:
         login(client,usuario,password)
-        assert 'QA-ALERTA' in client.get('/alertas').text
+        rol = 'Gerente' if usuario == 'gerente' else 'Compras'
+        repo = app.extensions['servicios']['notificaciones']
+        assert any(a['id_producto'] == idp for a in repo.listar_por_rol(rol))
+        actuales = repo.listar_stock_bajo(rol)
+        pagina = next(i // 10 + 1 for i, a in enumerate(actuales) if a['id_producto'] == idp)
+        assert 'QA-ALERTA' in client.get(f'/alertas?pagina={pagina}').text
 
 def test_reportes_filtros_fechas(app,client):
     login(client,'gerente','TechSolutions#Ger26!')

@@ -183,6 +183,27 @@ document.addEventListener("DOMContentLoaded", () => {
     const prepararSelectores = () => document.querySelectorAll("[data-selector-producto], [data-selector-lista]").forEach(iniciarSelector);
     prepararSelectores();
 
+    const productoPedido = document.querySelector("[data-selector-producto] select");
+    if (productoPedido) {
+        const cantidad = productoPedido.form.querySelector("[name='cantidad']");
+        const disponibilidad = document.querySelector("#disponibilidad-producto");
+        const validarCantidad = () => {
+            const stock = Number(productoPedido.selectedOptions[0]?.dataset.stock);
+            cantidad.setCustomValidity("");
+            if (productoPedido.value && Number.isFinite(stock)) {
+                cantidad.max = String(stock);
+                disponibilidad.textContent = stock > 0 ? `Disponible: ${stock} ${stock === 1 ? "unidad" : "unidades"}.` : "Sin existencias disponibles.";
+                if (cantidad.value && Number(cantidad.value) > stock) cantidad.setCustomValidity(`Solo hay ${stock} ${stock === 1 ? "unidad disponible" : "unidades disponibles"}.`);
+            } else {
+                cantidad.removeAttribute("max");
+                disponibilidad.textContent = "";
+            }
+        };
+        productoPedido.addEventListener("change", validarCantidad);
+        cantidad.addEventListener("input", validarCantidad);
+        validarCantidad();
+    }
+
     const formularioBusqueda = document.querySelector("[data-busqueda-catalogo]");
     if (formularioBusqueda) {
         const campo = formularioBusqueda.querySelector("[name='buscar']");
